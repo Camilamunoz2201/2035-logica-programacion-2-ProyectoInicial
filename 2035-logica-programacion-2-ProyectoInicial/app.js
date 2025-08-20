@@ -1,3 +1,4 @@
+//Buscar tipos de datos en JavaScript
 function asignarTextoElemento(elemento,texto) {
     let elementoHTML = document.querySelector (elemento);
     elementoHTML.innerHTML = texto;
@@ -29,15 +30,27 @@ function verificarNumero() {
 function limpiarcaja() {
         document.getElementById('valorUsuario').value = '';
     }
-
-    // Configuración inicial
+function condicionesIniciales() {
+    // mensajes de inciio 
     asignarTextoElemento('h1', 'Juego del numero secreto!');
     asignarTextoElemento('p', 'Indica un numero entre 1 y 10');
-
+    numeroSecreto = Math.floor(Math.random() * 10) + 1;
+    intentos = 1; // Reinicia el contador de intentos
+}
 function iniciarJuego() {
     let boton = document.querySelector('#boton'); // Registrar el evento SOLO una vez
     //Cada vez que alguien haga clic en el botón, ejecuta la función verificar numero()
     boton.addEventListener('click', verificarNumero); 
     }
+function reiniciarJuego() {
+    //Limpiar la caja de entrada
+    limpiarcaja();
+    //Mostrar el mensaje de bienvenida
+    condicionesIniciales();
+    //Reiniciar el número secreto
+    //Reiniciar el contador de intentos
+    //Deshabilitar el boton de nuevo juego
+    document.getElementById('reiniciar').setAttribute('disabled', 'true');
+}
 
-
+condicionesIniciales();
