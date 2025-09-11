@@ -7,6 +7,8 @@ let numeroSecreto = Math.floor(Math.random() * 10) + 1; // Genera un número sec
 let intentos = 1; // Contador de intentos
 let maxintentos = 3; // Número máximo de intentos permitidos
 function verificarNumero() {
+    //leer y conventir el valor del input , es decir obtiene el texto
+    // que el usuario ingreso en el <input id="valorUsuario"> y lo convierte a numero entero.
     let numeroUsuario = parseInt(document.getElementById('valorUsuario').value);  
 
     if (numeroUsuario < 1 || numeroUsuario > 10) {
